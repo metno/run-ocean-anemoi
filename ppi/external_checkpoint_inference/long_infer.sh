@@ -8,7 +8,7 @@
 #SBATCH --mem=80G
 #SBATCH --ntasks-per-node=1
 
-source /lustre/storeB/project/fou/hi/foccus/python-envs/inference-env-jun26/bin/activate
+source /lustre/storeB/project/fou/hi/havbris/python-envs/benchmark-inference/bin/activate
 
 CONFIG_DIR=$(pwd -P)/
 CONFIG_NAME=$CONFIG_DIR/infer.yaml
