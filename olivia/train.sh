@@ -61,7 +61,6 @@ export APPTAINERENV_PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
 export APPTAINERENV_CUDA_DEVICE_ORDER=PCI_BUS_ID
 export APPTAINERENV_HYDRA_FULL_ERROR=1
 export APPTAINERENV_PREPEND_PATH=/user-software/bin
-export APPTAINERENV_ANEMOI_DATASETS_MISSING_DATES_FIX_EXPERIMENTAL=1
 
 
 # NCCL settings
@@ -97,8 +96,7 @@ srun apptainer exec --nv \
     bash -c "
         # Set up library paths
         export LD_LIBRARY_PATH=/opt/aws-ofi-nccl/lib:/opt/libfabric/lib:/usr/lib64:$LD_LIBRARY_PATH; 
-        # Symbolic link for CUDA compatibility (I am not sure about this line below/try commenting out and see if it runs)
-        ln -sf /usr/local/cuda/compat/lib/libcuda.so.1 /usr/local/cuda/compat/lib/libcuda.so 2>/dev/null || true
+        export TRITON_LIBCUDA_PATH=/.singularity.d/libs
 
         # Set up distributed training environment
         export WORLD_SIZE=\$SLURM_NPROCS
