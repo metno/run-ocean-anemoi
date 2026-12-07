@@ -217,15 +217,15 @@ model:
       mapper:
         num_chunks: 1
         shard_strategy: heads
-        graph_attention_backend: pyg
+        graph_attention_backend: triton
   decoders:
     "0":
       mapper:
         num_chunks: 1
         shard_strategy: heads
-        graph_attention_backend: pyg
+        graph_attention_backend: triton
   processor:
-    graph_attention_backend: "pyg"
+    graph_attention_backend: "triton"
   #-------
   node_trainable_parameters:
     data: 0
